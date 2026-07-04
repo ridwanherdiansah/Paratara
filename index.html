@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pangalengan Trip Adventure - Open Trip Kabupaten Bandung</title>
-  <meta name="description" content="Company profile Pangalengan Trip Adventure untuk open trip Situ Cileunca, kebun teh, rafting Palayangan, sunrise Cukul, dan camping Wayang Windu." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Paratara - Open Trip Bandung</title>
+  <link rel="icon" type="image/jpeg" href="assets/image/logo.jpeg" />
+  <link rel="apple-touch-icon" href="assets/image/logo.jpeg" />
+  <meta name="description" content="Company profile Paratara untuk open trip Situ Cileunca, kebun teh, rafting Palayangan, sunrise Cukul, dan camping Wayang Windu." />
+  <script src="https://cdn.tailwindcss.com">
+  </script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -77,14 +80,24 @@
       background: linear-gradient(to top, rgba(15, 23, 42, .72), transparent 58%);
       opacity: .92;
     }
+
+    .featured-border {
+      border: 2px solid transparent;
+      background-image: linear-gradient(white, white), linear-gradient(135deg, #f59e0b, #f97316, #f59e0b);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+    .dark .featured-border {
+      background-image: linear-gradient(#0f172a, #0f172a), linear-gradient(135deg, #f59e0b, #f97316, #f59e0b);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-white">
   <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
       <a href="#home" class="flex items-center gap-2 rounded-full bg-white/90 px-3 py-2 text-lg font-black text-slate-900 shadow-lg shadow-sky-900/10 transition hover:scale-105 dark:bg-slate-900/90 dark:text-white">
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-orange-400 via-yellow-300 to-emerald-400">⛰️</span>
-        Pangalengan Trip
+        <img class="h-10 w-10 rounded-full object-cover ring-2 ring-white/80 dark:ring-slate-700" src="assets/image/logo.jpeg" alt="Logo Paratara" />
+        Paratara
       </a>
 
       <div class="hidden items-center gap-1 rounded-full bg-white/80 p-1 shadow-lg shadow-sky-900/10 backdrop-blur-xl dark:bg-slate-900/80 lg:flex">
@@ -161,7 +174,7 @@
             <p class="text-2xl font-black">Rp299K</p>
           </div>
           <div class="overflow-hidden rounded-[2rem] border-8 border-white/30 bg-white/20 shadow-glow backdrop-blur-xl">
-            <img class="h-[460px] w-full object-cover" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Perkebunan_teh_Cukul.jpg/1024px-Perkebunan_teh_Cukul.jpg" alt="Perkebunan Teh Cukul Pangalengan" />
+            <img class="h-[460px] w-full object-cover" src="https://i.pinimg.com/736x/17/1b/17/171b174768766029d6fcc6504910899a.jpg" alt="Perkebunan Teh Cukul Pangalengan" />
           </div>
         </div>
       </div>
@@ -197,7 +210,7 @@
           <span class="rounded-full bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Tentang Kami</span>
           <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Teman jalan yang tahu kapan harus santai dan kapan harus menantang diri.</h2>
           <p class="mt-5 text-lg leading-8 text-slate-600 dark:text-slate-300">
-            Pangalengan Trip membantu traveler menikmati alam Kabupaten Bandung dengan itinerary rapi, guide lokal berpengalaman, dan rute yang menghubungkan kebun teh, danau, hutan pinus, sungai, hingga spot sunrise.
+            Paratara membantu traveler menikmati alam Kabupaten Bandung dengan itinerary rapi, guide lokal berpengalaman, dan rute yang menghubungkan kebun teh, danau, hutan pinus, sungai, hingga spot sunrise.
           </p>
           <div class="mt-8 grid gap-4 sm:grid-cols-2">
             <div class="rounded-3xl bg-white p-5 shadow-lg dark:bg-slate-900">
@@ -219,91 +232,36 @@
       <div class="mx-auto max-w-7xl">
         <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <span class="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-orange-700 dark:bg-orange-950 dark:text-orange-300">Paket Trip</span>
-            <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Pilih tantangan favoritmu.</h2>
-            <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">Filter paket sesuai gaya jalanmu, lalu buka detail untuk melihat fasilitas dan rencana trip di Pangalengan.</p>
+            <span class="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-orange-700 dark:bg-orange-950 dark:text-orange-300">Paket Destinasi</span>
+            <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Pilih paket siap jalan atau susun trip custom.</h2>
+            <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">Paket destinasi sudah termasuk kombinasi aktivitas favorit. Untuk custom, pilih 1-3 kegiatan per hari dengan opsi makan dan menginap.</p>
           </div>
-          <div class="flex flex-wrap gap-3" id="filterButtons">
-            <button class="filter-btn active rounded-full bg-slate-900 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-1 dark:bg-white dark:text-slate-900" data-filter="all">Semua</button>
-            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="kebun-teh">Kebun Teh</button>
-            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="danau">Situ Cileunca</button>
-            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="rafting">Rafting</button>
-            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="camping">Camping</button>
-          </div>
+          <a href="#kontak" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-1 dark:bg-white dark:text-slate-900">Buat Booking</a>
         </div>
 
-        <div id="tripGrid" class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="kebun-teh">
-            <div class="relative h-56 overflow-hidden">
-              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Perkebunan_teh_Cukul.jpg/800px-Perkebunan_teh_Cukul.jpg" alt="Trip kebun teh Cukul Pangalengan" />
-              <span class="absolute left-4 top-4 rounded-full bg-orange-500 px-4 py-2 text-sm font-black text-white">🌄 Kebun Teh</span>
-            </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-black">Sunrise Cukul Tea Walk</h3>
-              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Berburu sunrise, foto di hamparan kebun teh, dan sarapan hangat khas Pangalengan.</p>
-              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                <p>💰 Rp299.000 / orang</p>
-                <p>⏱️ 1 hari</p>
-                <p>🔥 Level: Santai-Medium</p>
-                <p>🎒 Transport lokal, guide, tiket, dokumentasi</p>
-              </div>
-              <button class="detail-btn mt-6 w-full rounded-2xl bg-orange-500 px-5 py-3 font-black text-white transition hover:bg-orange-600" data-trip="kebunTeh">Lihat Detail</button>
-            </div>
-          </article>
+        <!-- PAKET UNGGULAN -->
+        <div class="reveal mt-12">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">⭐</span>
+            <h3 class="text-3xl font-black tracking-tight sm:text-4xl">Paket Unggulan</h3>
+            <span class="ml-auto rounded-full bg-yellow-100 px-4 py-1 text-sm font-bold text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-200">Rekomendasi Tim</span>
+          </div>
+          <div id="featuredGrid" class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4"></div>
+        </div>
 
-          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="danau">
-            <div class="relative h-56 overflow-hidden">
-              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://www.inilah.com/_next/image?q=60&amp;url=https%3A%2F%2Fc.inilah.com%2Freborn%2F2025%2F01%2Fsmall_Pangalengan_Pigjio_11zon_ad8279e1a7.jpg&amp;w=1200" alt="Trip Situ Cileunca Pangalengan" />
-              <span class="absolute left-4 top-4 rounded-full bg-sky-500 px-4 py-2 text-sm font-black text-white">🚣 Situ Cileunca</span>
-            </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-black">Cileunca Lake Escape</h3>
-              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Keliling danau, foto dermaga, jembatan cinta, dan santai menikmati udara sejuk.</p>
-              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                <p>💰 Rp349.000 / orang</p>
-                <p>⏱️ 1 hari</p>
-                <p>🔥 Level: Santai</p>
-                <p>🎒 Perahu, tiket, makan, dokumentasi</p>
-              </div>
-              <button class="detail-btn mt-6 w-full rounded-2xl bg-sky-500 px-5 py-3 font-black text-white transition hover:bg-sky-600" data-trip="danau">Lihat Detail</button>
-            </div>
-          </article>
+        <!-- SEMUA PAKET -->
+        <div id="tripGrid" class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4"></div>
 
-          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="rafting">
-            <div class="relative h-56 overflow-hidden">
-              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://images.trvl-media.com/localexpert/46342158/308ac24a-1bc3-4ff4-976a-20af55d363d7.jpg?impolicy=resizecrop&amp;rh=565&amp;rw=1005" alt="Rafting Sungai Palayangan Pangalengan" />
-              <span class="absolute left-4 top-4 rounded-full bg-emerald-500 px-4 py-2 text-sm font-black text-white">🌊 Rafting</span>
+        <div class="reveal mt-12 rounded-[2rem] bg-slate-900 p-6 text-white shadow-2xl shadow-slate-900/20 md:p-8">
+          <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div>
+              <span class="rounded-full bg-white/10 px-4 py-2 text-sm font-black text-yellow-200">Destinasi Custom</span>
+              <h3 class="mt-5 text-3xl font-black tracking-tight sm:text-4xl">Pilih kegiatan sesuai gaya rombongan.</h3>
+              <p class="mt-3 max-w-2xl leading-7 text-white/75">Minimal 1 kegiatan. Maksimal 3 kegiatan per hari. Opsi makan dan penginapan bisa ditambahkan saat isi form booking.</p>
             </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-black">Palayangan River Rush</h3>
-              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Arus seru Sungai Palayangan dengan safety gear, skipper, dan briefing lengkap.</p>
-              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                <p>💰 Rp425.000 / orang</p>
-                <p>⏱️ 1 hari</p>
-                <p>🔥 Level: Menantang</p>
-                <p>🎒 Safety gear, skipper, makan, dokumentasi</p>
-              </div>
-              <button class="detail-btn mt-6 w-full rounded-2xl bg-emerald-500 px-5 py-3 font-black text-white transition hover:bg-emerald-600" data-trip="rafting">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="camping">
-            <div class="relative h-56 overflow-hidden">
-              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://nativeindonesia.com/foto/2021/01/Area-Untuk-Camping.jpg" alt="Camping Wayang Windu Pangalengan" />
-              <span class="absolute left-4 top-4 rounded-full bg-yellow-400 px-4 py-2 text-sm font-black text-slate-900">🏕️ Camping</span>
-            </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-black">Wayang Windu Camp</h3>
-              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Camping di area sejuk Pangalengan dengan api unggun, games, dan sunrise pagi.</p>
-              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                <p>💰 Rp599.000 / orang</p>
-                <p>⏱️ 2 hari 1 malam</p>
-                <p>🔥 Level: Santai-Medium</p>
-                <p>🎒 Tenda, sleeping bag, makan, games</p>
-              </div>
-              <button class="detail-btn mt-6 w-full rounded-2xl bg-yellow-400 px-5 py-3 font-black text-slate-900 transition hover:bg-yellow-300" data-trip="camping">Lihat Detail</button>
-            </div>
-          </article>
+            <a href="#kontak" class="inline-flex items-center justify-center rounded-full bg-orange-500 px-6 py-3 text-sm font-black text-white transition hover:-translate-y-1 hover:bg-orange-600">Susun Custom Trip</a>
+          </div>
+          <div id="customActivityPreview" class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"></div>
         </div>
       </div>
     </section>
@@ -316,7 +274,7 @@
         </div>
         <div class="mt-12 grid auto-rows-[260px] gap-5 md:grid-cols-4">
           <div class="gallery-item reveal relative overflow-hidden rounded-[2rem] md:col-span-2 md:row-span-2">
-            <img class="h-full w-full object-cover transition duration-500 hover:scale-110" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Perkebunan_teh_Cukul.jpg/1200px-Perkebunan_teh_Cukul.jpg" alt="Pemandangan kebun teh Cukul Pangalengan" />
+            <img class="h-full w-full object-cover transition duration-500 hover:scale-110" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhbK_ZiIqvzt4nJxfF1PNfAnBZ0XJI0nhjOZjWcMgNXQ&s=10" alt="Pemandangan kebun teh Cukul Pangalengan" />
             <p class="absolute bottom-5 left-5 z-10 text-xl font-black text-white">Kebun Teh Cukul</p>
           </div>
           <div class="gallery-item reveal relative overflow-hidden rounded-[2rem]">
@@ -482,7 +440,7 @@
           </div>
           <div class="mt-10 space-y-3 font-bold">
             <p>📍 Pangalengan, Kabupaten Bandung</p>
-            <p>📞 <a class="transition hover:text-white" href="tel:+6281522886324">0819 3173 5980</a></p>
+            <p>📞 <a class="transition hover:text-white" href="tel:+6281931735980">0819 3173 5980</a></p>
             <p>✉️ <a class="transition hover:text-white" href="mailto:paratara.official@gmail.com">paratara.official@gmail.com</a></p>
             <p>📸 <a class="transition hover:text-white" href="https://www.instagram.com/paratara.official" target="_blank" rel="noopener">@paratara.official</a></p>
           </div>
@@ -501,16 +459,56 @@
               <small class="error mt-1 hidden text-sm font-semibold text-red-500">Nomor WhatsApp minimal 10 digit.</small>
             </label>
             <label class="block sm:col-span-2">
-              <span class="text-sm font-black">Paket Trip</span>
+              <span class="text-sm font-black">Jenis Booking</span>
+              <select id="bookingType" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950">
+                <option value="paket">Paket Destinasi</option>
+                <option value="custom">Destinasi Custom</option>
+              </select>
+            </label>
+            <label id="packageField" class="block sm:col-span-2">
+              <span class="text-sm font-black">Paket Destinasi</span>
               <select id="package" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950">
                 <option value="">Pilih paket</option>
-                <option>Sunrise Cukul Tea Walk</option>
-                <option>Cileunca Lake Escape</option>
-                <option>Palayangan River Rush</option>
-                <option>Wayang Windu Camp</option>
               </select>
               <small class="error mt-1 hidden text-sm font-semibold text-red-500">Pilih salah satu paket.</small>
             </label>
+            <div id="customFields" class="hidden space-y-5 sm:col-span-2">
+              <label class="block">
+                <span class="text-sm font-black">Durasi Custom</span>
+                <input id="customDays" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950" type="number" min="1" value="1" />
+                <small class="mt-1 block text-sm font-semibold text-slate-500 dark:text-slate-400">Maksimal 3 kegiatan per hari.</small>
+              </label>
+              <div>
+                <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                  <div>
+                    <span class="text-sm font-black">Kegiatan Custom</span>
+                    <p class="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">Pilih minimal 1 kegiatan. Batas otomatis mengikuti durasi.</p>
+                  </div>
+                  <p id="customActivityCount" class="text-sm font-black text-orange-600 dark:text-orange-300">0 dipilih</p>
+                </div>
+                <div id="customActivities" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
+                <small id="customActivityError" class="mt-2 hidden text-sm font-semibold text-red-500">Pilih 1 kegiatan, maksimal 3 kegiatan per hari.</small>
+              </div>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <label class="block">
+                  <span class="text-sm font-black">Opsi Menginap</span>
+                  <select id="customStay" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950">
+                    <option value="0">Tidak menginap</option>
+                    <option value="1000000">Penginapan start from Rp1.000.000</option>
+                    <option value="2000000">Penginapan start from Rp2.000.000</option>
+                    <option value="3000000">Penginapan start from Rp3.000.000</option>
+                  </select>
+                </label>
+                <label class="flex min-h-[96px] items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+                  <input id="customMeal" class="h-5 w-5 rounded border-slate-300 text-orange-500 focus:ring-orange-400" type="checkbox" />
+                  <span>
+                    <span class="block text-sm font-black">Tambah Makan</span>
+                    <span class="mt-1 block text-sm font-semibold text-slate-500 dark:text-slate-400">Rp35.000 / peserta</span>
+                  </span>
+                </label>
+              </div>
+              <div id="customSummary" class="rounded-2xl bg-orange-50 px-4 py-3 text-sm font-bold leading-7 text-orange-800 dark:bg-orange-950/40 dark:text-orange-200">Estimasi custom akan muncul setelah kegiatan dipilih.</div>
+            </div>
             <label class="block">
               <span class="text-sm font-black">Tanggal Rencana</span>
               <input id="date" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950" type="date" />
@@ -534,10 +532,10 @@
   </main>
 
   <footer class="border-t border-slate-200 px-4 py-8 text-center text-sm font-semibold text-slate-500 dark:border-slate-800 dark:text-slate-400">
-    <p>© 2026 Pangalengan Trip Adventure. Jelajah Pangalengan lebih dekat, pulang bawa cerita.</p>
+    <p>© 2026 Paratara. Jelajah Pangalengan lebih dekat, pulang bawa cerita.</p>
   </footer>
 
-  <a href="https://wa.me/6281522886324?text=Halo%20Paratara%2C%20saya%20ingin%20konsultasi%20trip" target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-3xl text-white shadow-2xl shadow-emerald-900/30 transition hover:-translate-y-1 hover:bg-emerald-600" aria-label="Chat WhatsApp Paratara">
+  <a href="https://wa.me/6281931735980?text=Halo%20Paratara%2C%20saya%20ingin%20konsultasi%20trip" target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-3xl text-white shadow-2xl shadow-emerald-900/30 transition hover:-translate-y-1 hover:bg-emerald-600" aria-label="Chat WhatsApp Paratara">
     💬
   </a>
 
@@ -553,69 +551,236 @@
           <p id="modalPrice" class="mt-1 font-black"></p>
         </div>
         <div class="rounded-3xl bg-slate-50 p-4 dark:bg-slate-800">
-          <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Durasi</p>
+          <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Min. Peserta</p>
           <p id="modalDuration" class="mt-1 font-black"></p>
         </div>
         <div class="rounded-3xl bg-slate-50 p-4 dark:bg-slate-800">
-          <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Level</p>
+          <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Jenis</p>
           <p id="modalLevel" class="mt-1 font-black"></p>
         </div>
       </div>
       <h4 class="mt-7 font-black">Fasilitas</h4>
       <ul id="modalFacilities" class="mt-3 grid gap-2 text-slate-600 dark:text-slate-300 sm:grid-cols-2"></ul>
-      <h4 class="mt-7 font-black">Rencana Singkat</h4>
+      <h4 class="mt-7 font-black">Catatan Booking</h4>
       <ol id="modalPlan" class="mt-3 space-y-2 text-slate-600 dark:text-slate-300"></ol>
       <a href="#kontak" id="modalCta" class="mt-8 inline-flex w-full items-center justify-center rounded-2xl bg-orange-500 px-6 py-4 font-black text-white transition hover:bg-orange-600">Booking Paket Ini</a>
     </div>
   </div>
 
   <script>
-    const tripData = {
-      kebunTeh: {
-        badge: '🌄 Kebun Teh',
-        badgeClass: 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300',
-        title: 'Sunrise Cukul Tea Walk',
-        desc: 'Open trip satu hari untuk menikmati sunrise Cukul, hamparan kebun teh Pangalengan, udara dingin pagi, dan sarapan hangat sebelum lanjut hunting foto.',
-        price: 'Rp299.000',
-        duration: '1 hari',
-        level: 'Santai-Medium',
-        facilities: ['Transport lokal dari meeting point', 'Guide lokal Pangalengan', 'Tiket spot wisata', 'Snack pagi', 'Dokumentasi', 'P3K perjalanan'],
-        plan: ['Meeting point dini hari di area Pangalengan', 'Berburu sunrise di Cukul', 'Tea walk dan foto di kebun teh', 'Sarapan, belanja oleh-oleh, lalu kembali']
-      },
-      danau: {
-        badge: '🚣 Situ Cileunca',
-        badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
-        title: 'Cileunca Lake Escape',
-        desc: 'Trip santai di Situ Cileunca untuk menikmati suasana danau, naik perahu, mampir ke spot foto, dan piknik ringan bersama rombongan.',
-        price: 'Rp349.000',
-        duration: '1 hari',
-        level: 'Santai',
-        facilities: ['Perahu danau', 'Tiket destinasi', 'Makan siang', 'Guide trip', 'Dokumentasi', 'Air mineral'],
-        plan: ['Briefing di meeting point', 'Keliling Situ Cileunca dengan perahu', 'Foto di dermaga dan jembatan cinta', 'Makan siang, santai, lalu kembali']
-      },
-      rafting: {
-        badge: '🌊 Rafting Palayangan',
-        badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
-        title: 'Palayangan River Rush',
-        desc: 'Paket rafting Sungai Palayangan untuk traveler yang ingin tantangan air, teamwork, dan pengalaman seru dengan standar keselamatan yang jelas.',
-        price: 'Rp425.000',
-        duration: '1 hari',
-        level: 'Menantang',
-        facilities: ['Perahu rafting', 'Pelampung dan helm', 'Skipper', 'Briefing keselamatan', 'Makan siang', 'Dokumentasi'],
-        plan: ['Registrasi dan ganti perlengkapan', 'Safety briefing bersama skipper', 'Rafting Sungai Palayangan', 'Bersih-bersih, makan, dan evaluasi singkat']
-      },
-      camping: {
-        badge: '🏕️ Camping',
-        badgeClass: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300',
-        title: 'Wayang Windu Camp',
-        desc: 'Camping weekend di kawasan sejuk Pangalengan dengan tenda siap pakai, api unggun, games malam, dan sesi sunrise pagi.',
-        price: 'Rp599.000',
-        duration: '2 hari 1 malam',
-        level: 'Santai-Medium',
-        facilities: ['Tenda sharing', 'Sleeping bag', 'Makan 3x', 'Api unggun', 'Games kelompok', 'Guide camp'],
-        plan: ['Check-in area camp Pangalengan', 'Setup tenda dan fun games', 'Api unggun dan makan malam', 'Sunrise pagi, sarapan, lalu pulang']
-      }
+    const packageList = [{
+      key: 'paketFun',
+      name: 'Paket Fun',
+      minPax: 5,
+      price: 225000,
+      includes: ['Rafting', 'Tiket Situ Cileunca', 'Makan', 'Dokumentasi Rafting'],
+      notes: ['Min. 10 Pax'],
+      featured: true,
+      shortDesc: 'Entry-level rafting + makan + dokumentasi. Cocok untuk komunitas, keluarga, dan pertama kali.'
+    }, {
+      key: 'paketFly',
+      name: 'Paket Fly',
+      minPax: 5,
+      price: 240000,
+      includes: ['Rafting', 'Flying Fox', 'Tiket Situ Cileunca', 'Makan', 'Dokumentasi Rafting'],
+      notes: ['Min. 10 Pax'],
+      featured: false
+    }, {
+      key: 'paketFight',
+      name: 'Paket Fight',
+      minPax: 10,
+      price: 300000,
+      includes: ['Rafting', 'Paintball Royal', 'Tiket Situ Cileunca', 'Makan', 'Dokumentasi Rafting'],
+      notes: [],
+      featured: false
+    }, {
+      key: 'paketTripleF',
+      name: 'Paket Triple F',
+      minPax: 10,
+      price: 350000,
+      includes: ['Rafting', 'Paintball Royal', 'Flying Fox', 'Tiket Situ Cileunca', 'Makan', 'Dokumentasi Rafting'],
+      notes: [],
+      featured: false
+    }, {
+      key: 'paketBuilding',
+      name: 'Paket Building',
+      minPax: 10,
+      price: 300000,
+      includes: ['Rafting', 'Team Building', 'Coffee Break', 'Tiket Situ Cileunca', 'Makan', 'Dokumentasi Rafting'],
+      notes: [],
+      featured: false
+    }, {
+      key: 'paketRide',
+      name: 'Paket Ride',
+      minPax: 10,
+      price: 350000,
+      includes: ['Rafting', 'ATV Adventure (Tandem)', 'Tea Break', 'Tiket Situ Cileunca', 'Makan', 'Dokumentasi Rafting'],
+      notes: [],
+      featured: false
+    }, {
+      key: 'paketTeaDiscovery',
+      name: 'Paket Tea Discovery',
+      minPax: 14,
+      price: 300000,
+      includes: ['SUV Landrover Offroad', 'Petik Teh Tradisional', 'Destinasi Wayang Windu', 'Destinasi Penangkaran Rusa',
+        '2x Snack', '1x Air Mineral'
+      ],
+      notes: ['Exclude tiket destinasi'],
+      featured: false
+    }, {
+      key: 'paketOffroadSunrise',
+      name: 'Paket Offroad Sunrise',
+      minPax: 14,
+      price: 350000,
+      includes: ['Explore Sunrise Point', 'Explore Track Offroad', 'Tiket Taman Langit', 'Air Mineral'],
+      notes: [],
+      featured: false
+    }, {
+      key: 'paketOffroadViral',
+      name: 'Paket Offroad Viral',
+      minPax: 14,
+      price: 400000,
+      includes: ['SUV Landrover Offroad', 'Explore Wayang Windu', 'Explore Rumah Pengabdi Setan',
+        'Explore Penangkaran Rusa', 'Air Mineral'
+      ],
+      notes: ['Exclude tiket destinasi'],
+      featured: false
+    }, {
+      key: 'paketFreshOffroad',
+      name: 'Paket Fresh & Offroad',
+      minPax: 14,
+      price: 500000,
+      includes: ['Rafting', 'Explore Track Offroad', 'Tiket Situ Cileunca', 'Makan', 'Air Mineral',
+        'Dokumentasi Rafting'
+      ],
+      notes: [],
+      featured: true,
+      shortDesc: 'Adventure signature: rafting + offroad. Premium, beda dari paket rafting biasa.'
+    }, {
+      key: 'campervanSultan',
+      name: 'Campervan Sultan',
+      minPax: 3,
+      price: 1800000,
+      includes: ['Tenda Campervan', 'Petik Teh Tradisional', 'Explore Wayang Windu', 'Explore Penangkaran Rusa',
+        'Alat Grill BBQ', 'Campground & Api Unggun'
+      ],
+      notes: ['Exclude bahan BBQ', 'Exclude tiket destinasi'],
+      featured: false
+    }, {
+      key: 'familyLite',
+      name: 'Family Lite (2D1N)',
+      minPax: 20,
+      price: 450000,
+      includes: ['Penginapan', 'Rafting', '3x Makan', '1x Snack', 'Free Tiket Situ Cileunca', 'Dokumentasi Rafting'],
+      notes: [],
+      featured: false
+    }, {
+      key: 'familyRider',
+      name: 'Family Rider (2D1N)',
+      minPax: 20,
+      price: 600000,
+      includes: ['Penginapan', 'Rafting', 'ATV Adventure (Tandem)', '3x Makan', 'Tea Break', '1x Snack',
+        'Free Tiket Situ Cileunca', 'Dokumentasi Rafting'
+      ],
+      notes: [],
+      featured: false
+    }, {
+      key: 'familyAdventure',
+      name: 'Family Adventure (2D1N)',
+      minPax: 20,
+      price: 700000,
+      includes: ['Penginapan', 'Rafting', 'Landrover Offroad', '3x Makan', 'Tea Break', 'Free Tiket Track Offroad',
+        'Free Tiket Situ Cileunca', 'Dokumentasi Rafting'
+      ],
+      notes: [],
+      featured: true,
+      shortDesc: 'Lengkap untuk keluarga/grup menginap: penginapan + rafting + offroad + makan + tiket.'
+    }, {
+      key: 'corporateBonfire',
+      name: 'Corporate Bonfire (2D1N)',
+      minPax: 20,
+      price: 600000,
+      includes: ['Penginapan', 'Rafting', 'Flying Fox', 'Paintball Royal', '3x Makan', '3x Snack',
+        'Free Tiket Situ Cileunca', 'Dokumentasi Rafting'
+      ],
+      notes: [],
+      featured: false
+    }, {
+      key: 'corporateParty',
+      name: 'Corporate Party (2D1N)',
+      minPax: 20,
+      price: 850000,
+      includes: ['Penginapan', 'Rafting', 'Flying Fox', 'Paintball Royal', '3x Makan', '3x Snack', 'Live Music',
+        'Kambing Guling', 'Free Tiket Situ Cileunca', 'Dokumentasi Rafting'
+      ],
+      notes: [],
+      featured: true,
+      shortDesc: 'Paket corporate paling lengkap: rafting + flying fox + paintball + live music + kambing guling + penginapan.'
+    }];
+
+    const customActivities = [
+      { name: 'Fresh Rafting', price: 200000 },
+      { name: 'ATV Adventure', price: 225000 },
+      { name: 'Landrover Offroad', price: 1800000 },
+      { name: 'Paintball Royal', price: 100000 },
+      { name: 'Team Building', price: 125000 },
+      { name: 'Ice Breaking', price: 100000 },
+      { name: 'Flyingfox', price: 45000 },
+      { name: 'Tour Perahu Danau', price: 250000 },
+      { name: 'Nature Hiking', price: 125000 },
+      { name: 'Wisata Petik Teh', price: 200000 }
+    ];
+
+    const mealPrice = 35000;
+    const stayOptions = {
+      0: 'Tidak menginap',
+      1000000: 'Penginapan start from Rp1.000.000',
+      2000000: 'Penginapan start from Rp2.000.000',
+      3000000: 'Penginapan start from Rp3.000.000'
     };
+
+    const packageImages = {
+      rafting: 'https://images.trvl-media.com/localexpert/46342158/308ac24a-1bc3-4ff4-976a-20af55d363d7.jpg?impolicy=resizecrop&rh=565&rw=1005',
+      offroad: 'https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/rsfit1600900gsm/eventThirdParty/2022/05/09/aa957bc9-c04b-4895-a239-f9d9e34447fa-1652095421284-06b8dcf5160536f6a27ba1d75a8f249b.jpg',
+      atv: 'https://pangalengan.id/wp-content/uploads/2024/06/atv-768x466.webp',
+      flyingfox: 'https://pangalengan.id/wp-content/uploads/2024/07/rafting-flyingfox-768x482.webp',
+      combo: 'https://pangalengan.id/wp-content/uploads/2024/07/rafting-offroad-flyingfox-768x482.webp',
+      family: 'https://pangalengan.id/wp-content/uploads/2024/07/rafting-atv-flyingfox-768x482.webp',
+      campervan: 'https://pangalengan.id/wp-content/uploads/2024/06/NAF-2193-768x960.jpg',
+      tea: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhbK_ZiIqvzt4nJxfF1PNfAnBZ0XJI0nhjOZjWcMgNXQ&s=10',
+      fallback: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Perkebunan_teh_Cukul.jpg/800px-Perkebunan_teh_Cukul.jpg'
+    };
+
+    function getPackageImage(item) {
+      if (item.key === 'campervanSultan') return packageImages.campervan;
+      if (item.key.includes('family')) return packageImages.family;
+      if (item.key.includes('corporate')) return packageImages.combo;
+      if (item.key.includes('Offroad') || item.key === 'paketFreshOffroad') return packageImages.offroad;
+      if (item.key === 'paketTeaDiscovery') return packageImages.tea;
+      if (item.key === 'paketRide') return packageImages.atv;
+      if (item.key === 'paketFly' || item.key === 'paketTripleF') return packageImages.flyingfox;
+      return packageImages.rafting;
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    const tripData = Object.fromEntries(packageList.map(item => [item.key, {
+      badge: `Min. ${item.minPax} Pax`,
+      badgeClass: 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300',
+      title: item.name,
+      desc: item.shortDesc || `${item.name} mencakup ${item.includes.join(', ')}.`,
+      price: `${formatCurrency(item.price)} / orang`,
+      duration: `${item.minPax} Pax`,
+      level: item.name.includes('2D1N') ? 'Menginap' : 'Day Trip',
+      facilities: item.includes,
+      plan: item.notes.length ? item.notes : ['Harga dan ketersediaan menyesuaikan tanggal, jumlah peserta, dan kebutuhan teknis lapangan.']
+    }]));
 
     const html = document.documentElement;
     const navbar = document.getElementById('navbar');
@@ -624,6 +789,83 @@
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
     const modal = document.getElementById('tripModal');
+
+    function renderPackageCard(item, featured = false) {
+      const cardClass = featured ?
+        'trip-card reveal flex min-h-[430px] flex-col overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-amber-500/20 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900 featured-border' :
+        'trip-card reveal flex min-h-[430px] flex-col overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900';
+
+      const badge = featured ?
+        '<span class="absolute right-4 top-4 rounded-full bg-yellow-400 px-4 py-1 text-xs font-black text-slate-900">⭐ Unggulan</span>' :
+        '';
+
+      return `
+        <article class="${cardClass}">
+          <div class="relative h-48 overflow-hidden">
+            <img class="h-full w-full object-cover transition duration-500 hover:scale-105" src="${getPackageImage(item)}" alt="${item.name} Paratara" loading="lazy" onerror="this.onerror=null;this.src='${packageImages.fallback}'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+            <span class="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-sm font-black text-slate-900">Min. ${item.minPax} Pax</span>
+            <span class="absolute bottom-4 left-4 rounded-full bg-orange-500 px-4 py-2 text-sm font-black text-white">${formatCurrency(item.price)}</span>
+            ${badge}
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-2xl font-black">${item.name}</h3>
+            ${featured && item.shortDesc ? `<p class="mt-2 text-sm font-medium text-amber-600 dark:text-amber-400">${item.shortDesc}</p>` : ''}
+            <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">${item.includes.join(' + ')}</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              ${item.includes.slice(0, 3).map(include => `<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">${include}</span>`).join('')}
+            </div>
+            <button class="detail-btn mt-auto w-full rounded-2xl bg-orange-500 px-5 py-3 font-black text-white transition hover:bg-orange-600" data-trip="${item.key}" type="button">Lihat Detail</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPackageContent() {
+      const tripGrid = document.getElementById('tripGrid');
+      const packageSelect = document.getElementById('package');
+      const customPreview = document.getElementById('customActivityPreview');
+      const customActivityList = document.getElementById('customActivities');
+      const featuredGrid = document.getElementById('featuredGrid');
+
+      // Featured packages
+      const featuredPackages = packageList.filter(item => item.featured === true);
+      if (featuredGrid) {
+        featuredGrid.innerHTML = featuredPackages.map(item => renderPackageCard(item, true)).join('');
+      }
+
+      // All packages (excluding featured to avoid duplicate, but we keep all for clarity)
+      if (tripGrid) {
+        tripGrid.innerHTML = packageList.map(item => renderPackageCard(item, false)).join('');
+      }
+
+      if (packageSelect) {
+        packageSelect.innerHTML = '<option value="">Pilih paket</option>' + packageList.map(item => `<option value="${item.key}">${item.name} - ${formatCurrency(item.price)}</option>`).join('');
+      }
+
+      if (customPreview) {
+        customPreview.innerHTML = customActivities.map(item => `
+          <div class="rounded-2xl bg-white/10 px-4 py-3">
+            <p class="font-black">${item.name}</p>
+            <p class="mt-1 text-sm font-semibold text-yellow-200">${formatCurrency(item.price)}</p>
+          </div>
+        `).join('');
+      }
+
+      if (customActivityList) {
+        customActivityList.innerHTML = customActivities.map((item, index) => `
+          <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 transition hover:border-orange-300 dark:border-slate-800 dark:bg-slate-900">
+            <input class="custom-activity mt-1 h-5 w-5 rounded border-slate-300 text-orange-500 focus:ring-orange-400" type="checkbox" value="${index}" />
+            <span>
+              <span class="block text-sm font-black">${item.name}</span>
+              <span class="mt-1 block text-sm font-semibold text-slate-500 dark:text-slate-400">${formatCurrency(item.price)}</span>
+            </span>
+          </label>
+        `).join('');
+      }
+    }
+
+    renderPackageContent();
 
     function setDarkMode(enabled) {
       html.classList.toggle('dark', enabled);
@@ -697,23 +939,6 @@
 
     document.querySelectorAll('[data-counter]').forEach(counter => counterObserver.observe(counter));
 
-    document.querySelectorAll('.filter-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(item => {
-          item.classList.remove('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
-          item.classList.add('bg-white', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-white');
-        });
-        button.classList.add('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
-        button.classList.remove('bg-white', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-white');
-
-        document.querySelectorAll('.trip-card').forEach(card => {
-          const shouldShow = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !shouldShow);
-        });
-      });
-    });
-
     function openTripModal(key) {
       const trip = tripData[key];
       if (!trip) return;
@@ -729,6 +954,7 @@
 
       document.getElementById('modalFacilities').innerHTML = trip.facilities.map(item => `<li class="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800">✅ ${item}</li>`).join('');
       document.getElementById('modalPlan').innerHTML = trip.plan.map((item, index) => `<li class="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800"><strong>${index + 1}.</strong> ${item}</li>`).join('');
+      document.getElementById('modalCta').dataset.trip = key;
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -741,8 +967,12 @@
       document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('.detail-btn').forEach(button => {
-      button.addEventListener('click', () => openTripModal(button.dataset.trip));
+    document.addEventListener('click', function(e) {
+      const detailBtn = e.target.closest('.detail-btn');
+      if (detailBtn) {
+        e.preventDefault();
+        openTripModal(detailBtn.dataset.trip);
+      }
     });
 
     document.getElementById('closeModal').addEventListener('click', closeTripModal);
@@ -752,7 +982,15 @@
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeTripModal();
     });
-    document.getElementById('modalCta').addEventListener('click', closeTripModal);
+    document.getElementById('modalCta').addEventListener('click', event => {
+      const tripKey = event.currentTarget.dataset.trip;
+      if (tripKey && fields.package) {
+        fields.bookingType.value = 'paket';
+        fields.package.value = tripKey;
+        setBookingMode();
+      }
+      closeTripModal();
+    });
 
     document.querySelectorAll('.faq-question').forEach(question => {
       question.addEventListener('click', () => {
@@ -773,14 +1011,65 @@
 
     const bookingForm = document.getElementById('bookingForm');
     const fields = {
+      bookingType: document.getElementById('bookingType'),
       name: document.getElementById('name'),
       phone: document.getElementById('phone'),
       package: document.getElementById('package'),
       date: document.getElementById('date'),
       people: document.getElementById('people'),
+      customDays: document.getElementById('customDays'),
+      customStay: document.getElementById('customStay'),
+      customMeal: document.getElementById('customMeal'),
       message: document.getElementById('message')
     };
-    const parataraWhatsApp = '6281522886324';
+    const packageField = document.getElementById('packageField');
+    const customFields = document.getElementById('customFields');
+    const customActivityError = document.getElementById('customActivityError');
+    const customActivityCount = document.getElementById('customActivityCount');
+    const customSummary = document.getElementById('customSummary');
+    const parataraWhatsApp = '6281931735980';
+
+    function getSelectedCustomActivities() {
+      return Array.from(document.querySelectorAll('.custom-activity:checked')).map(input => customActivities[Number(input
+        .value)]);
+    }
+
+    function getCustomDays() {
+      return Math.max(Number(fields.customDays.value) || 1, 1);
+    }
+
+    function getCustomEstimate() {
+      const activitiesTotal = getSelectedCustomActivities().reduce((total, item) => total + item.price, 0);
+      const people = Math.max(Number(fields.people.value) || 1, 1);
+      const mealTotal = fields.customMeal.checked ? mealPrice * people : 0;
+      const stayTotal = Number(fields.customStay.value) || 0;
+      return activitiesTotal + mealTotal + stayTotal;
+    }
+
+    function updateCustomSummary() {
+      const selected = getSelectedCustomActivities();
+      const maxActivities = getCustomDays() * 3;
+      customActivityCount.textContent = `${selected.length} dipilih / maks. ${maxActivities}`;
+
+      if (!selected.length) {
+        customSummary.textContent = 'Estimasi custom akan muncul setelah kegiatan dipilih.';
+        return;
+      }
+
+      const mealText = fields.customMeal.checked ? `${formatCurrency(mealPrice)} x peserta` : 'Tidak makan';
+      const stayText = stayOptions[fields.customStay.value] || 'Tidak menginap';
+      customSummary.textContent = `Estimasi dasar: ${formatCurrency(getCustomEstimate())}. Kegiatan: ${selected.map(item => item.name).join(', ')}. Makan: ${mealText}. Menginap: ${stayText}.`;
+    }
+
+    function setBookingMode() {
+      const isCustom = fields.bookingType.value === 'custom';
+      packageField.classList.toggle('hidden', isCustom);
+      customFields.classList.toggle('hidden', !isCustom);
+      setFieldError(fields.package, false);
+      customActivityError.classList.add('hidden');
+      document.getElementById('formSuccess').classList.add('hidden');
+      updateCustomSummary();
+    }
 
     function setFieldError(field, hasError) {
       const error = field.parentElement.querySelector('.error');
@@ -790,16 +1079,22 @@
     }
 
     function validateForm() {
+      const isCustom = fields.bookingType.value === 'custom';
+      const selectedActivities = getSelectedCustomActivities();
+      const maxActivities = getCustomDays() * 3;
+      const hasCustomActivityError = isCustom && (selectedActivities.length < 1 || selectedActivities.length > maxActivities);
       const rules = {
         name: fields.name.value.trim().length > 1,
         phone: fields.phone.value.replace(/\D/g, '').length >= 10,
-        package: fields.package.value.trim() !== '',
+        package: isCustom || fields.package.value.trim() !== '',
         date: fields.date.value.trim() !== '',
         people: Number(fields.people.value) >= 1
       };
 
       Object.entries(rules).forEach(([key, valid]) => setFieldError(fields[key], !valid));
-      return Object.values(rules).every(Boolean);
+      customActivityError.classList.toggle('hidden', !hasCustomActivityError);
+      updateCustomSummary();
+      return Object.values(rules).every(Boolean) && !hasCustomActivityError;
     }
 
     Object.values(fields).forEach(field => {
@@ -808,6 +1103,20 @@
         validateForm();
       });
     });
+
+    document.addEventListener('change', function(e) {
+      if (e.target.classList.contains('custom-activity')) {
+        const maxActivities = getCustomDays() * 3;
+        if (getSelectedCustomActivities().length > maxActivities) {
+          e.target.checked = false;
+          customActivityError.classList.remove('hidden');
+        }
+        validateForm();
+      }
+    });
+
+    fields.bookingType.addEventListener('change', setBookingMode);
+    setBookingMode();
 
     bookingForm.addEventListener('submit', event => {
       event.preventDefault();
@@ -818,14 +1127,33 @@
       }
       success.classList.remove('hidden');
 
+      const selectedPackage = packageList.find(item => item.key === fields.package.value);
+      const selectedActivities = getSelectedCustomActivities();
+      const bookingDetails = fields.bookingType.value === 'custom' ?
+        [
+          'Jenis Booking: Destinasi Custom',
+          `Durasi: ${getCustomDays()} hari`,
+          `Kegiatan: ${selectedActivities.map(item => `${item.name} (${formatCurrency(item.price)})`).join(', ')}`,
+          `Makan: ${fields.customMeal.checked ? `Ya, ${formatCurrency(mealPrice)} / peserta` : 'Tidak'}`,
+          `Menginap: ${stayOptions[fields.customStay.value] || 'Tidak menginap'}`,
+          `Estimasi dasar: ${formatCurrency(getCustomEstimate())}`
+        ] :
+        [
+          'Jenis Booking: Paket Destinasi',
+          `Paket Trip: ${selectedPackage ? selectedPackage.name : '-'}`,
+          `Harga: ${selectedPackage ? formatCurrency(selectedPackage.price) : '-'} / orang`,
+          `Min. Peserta Paket: ${selectedPackage ? selectedPackage.minPax : '-'} Pax`,
+          `Fasilitas: ${selectedPackage ? selectedPackage.includes.join(', ') : '-'}`
+        ];
+
       const bookingMessage = [
         'Halo Paratara, saya ingin booking trip.',
         '',
         `Nama: ${fields.name.value.trim()}`,
         `WhatsApp: ${fields.phone.value.trim()}`,
-        `Paket Trip: ${fields.package.value.trim()}`,
         `Tanggal Rencana: ${fields.date.value.trim()}`,
         `Jumlah Peserta: ${fields.people.value.trim()}`,
+        ...bookingDetails,
         `Catatan: ${fields.message.value.trim() || '-'}`
       ].join('\n');
 
