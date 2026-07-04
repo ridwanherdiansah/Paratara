@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangalengan Trip Adventure - Open Trip Kabupaten Bandung</title>
+  <meta name="description" content="Company profile Pangalengan Trip Adventure untuk open trip Situ Cileunca, kebun teh, rafting Palayangan, sunrise Cukul, dan camping Wayang Windu." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            glow: '0 24px 80px rgba(14, 165, 233, 0.25)'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' }
+            }
+          },
+          animation: {
+            float: 'float 4s ease-in-out infinite'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .dark .glass {
+      background: rgba(15, 23, 42, .74);
+    }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(250, 204, 21, .42) 0 12%, transparent 22%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, .36) 0 11%, transparent 21%),
+        radial-gradient(circle at 78% 82%, rgba(14, 165, 233, .42) 0 13%, transparent 22%),
+        linear-gradient(135deg, #0ea5e9 0%, #10b981 42%, #f97316 100%);
+    }
+
+    .dark .hero-pattern {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(250, 204, 21, .22) 0 12%, transparent 22%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, .25) 0 11%, transparent 21%),
+        radial-gradient(circle at 78% 82%, rgba(14, 165, 233, .24) 0 13%, transparent 22%),
+        linear-gradient(135deg, #075985 0%, #047857 46%, #9a3412 100%);
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, .72), transparent 58%);
+      opacity: .92;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-white">
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#home" class="flex items-center gap-2 rounded-full bg-white/90 px-3 py-2 text-lg font-black text-slate-900 shadow-lg shadow-sky-900/10 transition hover:scale-105 dark:bg-slate-900/90 dark:text-white">
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-orange-400 via-yellow-300 to-emerald-400">⛰️</span>
+        Pangalengan Trip
+      </a>
+
+      <div class="hidden items-center gap-1 rounded-full bg-white/80 p-1 shadow-lg shadow-sky-900/10 backdrop-blur-xl dark:bg-slate-900/80 lg:flex">
+        <a class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-orange-100 hover:text-orange-600 dark:text-slate-200 dark:hover:bg-slate-800" href="#home">Home</a>
+        <a class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-orange-100 hover:text-orange-600 dark:text-slate-200 dark:hover:bg-slate-800" href="#tentang">Tentang</a>
+        <a class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-orange-100 hover:text-orange-600 dark:text-slate-200 dark:hover:bg-slate-800" href="#paket">Paket Trip</a>
+        <a class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-orange-100 hover:text-orange-600 dark:text-slate-200 dark:hover:bg-slate-800" href="#galeri">Galeri</a>
+        <a class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-orange-100 hover:text-orange-600 dark:text-slate-200 dark:hover:bg-slate-800" href="#testimoni">Testimoni</a>
+        <a class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-orange-100 hover:text-orange-600 dark:text-slate-200 dark:hover:bg-slate-800" href="#faq">FAQ</a>
+        <a class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-orange-100 hover:text-orange-600 dark:text-slate-200 dark:hover:bg-slate-800" href="#kontak">Kontak</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="darkToggle" class="grid h-11 w-11 place-items-center rounded-full bg-white/90 text-xl shadow-lg shadow-sky-900/10 transition hover:scale-105 dark:bg-slate-900/90" type="button" aria-label="Toggle dark mode">
+          <span id="darkIcon">🌙</span>
+        </button>
+        <button id="menuToggle" class="grid h-11 w-11 place-items-center rounded-full bg-white/90 text-2xl shadow-lg shadow-sky-900/10 dark:bg-slate-900/90 lg:hidden" type="button" aria-label="Buka menu">
+          ☰
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="mx-4 hidden rounded-3xl border border-white/60 bg-white/95 p-3 shadow-2xl backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
+      <a class="mobile-link block rounded-2xl px-4 py-3 font-semibold hover:bg-orange-100 dark:hover:bg-slate-800" href="#home">Home</a>
+      <a class="mobile-link block rounded-2xl px-4 py-3 font-semibold hover:bg-orange-100 dark:hover:bg-slate-800" href="#tentang">Tentang</a>
+      <a class="mobile-link block rounded-2xl px-4 py-3 font-semibold hover:bg-orange-100 dark:hover:bg-slate-800" href="#paket">Paket Trip</a>
+      <a class="mobile-link block rounded-2xl px-4 py-3 font-semibold hover:bg-orange-100 dark:hover:bg-slate-800" href="#galeri">Galeri</a>
+      <a class="mobile-link block rounded-2xl px-4 py-3 font-semibold hover:bg-orange-100 dark:hover:bg-slate-800" href="#testimoni">Testimoni</a>
+      <a class="mobile-link block rounded-2xl px-4 py-3 font-semibold hover:bg-orange-100 dark:hover:bg-slate-800" href="#faq">FAQ</a>
+      <a class="mobile-link block rounded-2xl px-4 py-3 font-semibold hover:bg-orange-100 dark:hover:bg-slate-800" href="#kontak">Kontak</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-pattern relative min-h-screen overflow-hidden pt-28 text-white">
+      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(15,23,42,.20),rgba(15,23,42,.06),rgba(15,23,42,.18))]"></div>
+      <div class="absolute -left-16 top-32 h-48 w-48 rounded-full bg-yellow-300/30 blur-3xl"></div>
+      <div class="absolute -right-20 bottom-24 h-56 w-56 rounded-full bg-sky-200/30 blur-3xl"></div>
+
+      <div class="relative mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/20 px-4 py-2 text-sm font-bold shadow-lg backdrop-blur-xl">
+            🚩 Open trip Pangalengan, Kabupaten Bandung
+          </span>
+          <h1 class="mt-6 max-w-4xl text-5xl font-black leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+            Jelajah Pangalengan: Kebun Teh, Danau, Rafting, dan Camping Seru.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg font-medium leading-8 text-white/90 sm:text-xl">
+            Nikmati udara sejuk Pangalengan lewat trip Situ Cileunca, rafting Sungai Palayangan, sunrise Cukul, kebun teh, dan camping Wayang Windu.
+          </p>
+          <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a href="#paket" class="group inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-7 py-4 text-base font-black text-white shadow-2xl shadow-orange-900/20 transition hover:-translate-y-1 hover:bg-orange-600">
+              Lihat Paket Trip
+              <span class="transition group-hover:translate-x-1">→</span>
+            </a>
+            <a href="#kontak" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-base font-black text-slate-900 shadow-2xl shadow-sky-900/20 transition hover:-translate-y-1 hover:bg-yellow-200">
+              Booking Sekarang
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3 text-sm font-bold">
+            <span class="rounded-full bg-white/20 px-4 py-2 backdrop-blur">✅ Guide bersertifikat</span>
+            <span class="rounded-full bg-white/20 px-4 py-2 backdrop-blur">🎒 Perlengkapan aman</span>
+            <span class="rounded-full bg-white/20 px-4 py-2 backdrop-blur">📍 Rute terkurasi</span>
+          </div>
+        </div>
+
+        <div class="reveal relative mx-auto w-full max-w-lg">
+          <div class="absolute -left-8 top-8 z-10 rounded-3xl bg-white p-4 text-slate-900 shadow-2xl animate-float">
+            <p class="text-sm font-bold text-slate-500">Next Trip</p>
+            <p class="text-lg font-black">Sunrise Cukul 🌄</p>
+          </div>
+          <div class="absolute -right-6 bottom-10 z-10 rounded-3xl bg-yellow-300 p-4 text-slate-900 shadow-2xl">
+            <p class="text-sm font-bold">Mulai dari</p>
+            <p class="text-2xl font-black">Rp299K</p>
+          </div>
+          <div class="overflow-hidden rounded-[2rem] border-8 border-white/30 bg-white/20 shadow-glow backdrop-blur-xl">
+            <img class="h-[460px] w-full object-cover" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Perkebunan_teh_Cukul.jpg/1024px-Perkebunan_teh_Cukul.jpg" alt="Perkebunan Teh Cukul Pangalengan" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative -mt-14 px-4 sm:px-6 lg:px-8">
+      <div class="reveal mx-auto grid max-w-7xl gap-4 rounded-[2rem] bg-white p-4 shadow-2xl shadow-sky-900/10 dark:bg-slate-900 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-3xl bg-orange-50 p-6 dark:bg-orange-950/30">
+          <p class="text-4xl font-black text-orange-500" data-counter="240">0</p>
+          <p class="mt-1 font-bold text-slate-700 dark:text-slate-200">Jumlah Trip</p>
+        </div>
+        <div class="rounded-3xl bg-emerald-50 p-6 dark:bg-emerald-950/30">
+          <p class="text-4xl font-black text-emerald-500" data-counter="7800">0</p>
+          <p class="mt-1 font-bold text-slate-700 dark:text-slate-200">Traveler</p>
+        </div>
+        <div class="rounded-3xl bg-sky-50 p-6 dark:bg-sky-950/30">
+          <p class="text-4xl font-black text-sky-500" data-counter="18">0</p>
+          <p class="mt-1 font-bold text-slate-700 dark:text-slate-200">Spot Pangalengan</p>
+        </div>
+        <div class="rounded-3xl bg-yellow-50 p-6 dark:bg-yellow-950/30">
+          <p class="text-4xl font-black text-yellow-500"><span data-counter="49">0</span>/5</p>
+          <p class="mt-1 font-bold text-slate-700 dark:text-slate-200">Rating</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="px-4 py-24 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div class="reveal overflow-hidden rounded-[2rem] shadow-2xl shadow-emerald-900/10">
+          <img class="h-[430px] w-full object-cover" src="https://nativeindonesia.com/foto/2021/01/View-Yang-Tersaji.jpg" alt="Pemandangan Wayang Windu Panenjoan Pangalengan" />
+        </div>
+        <div class="reveal">
+          <span class="rounded-full bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Tentang Kami</span>
+          <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Teman jalan yang tahu kapan harus santai dan kapan harus menantang diri.</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600 dark:text-slate-300">
+            Pangalengan Trip membantu traveler menikmati alam Kabupaten Bandung dengan itinerary rapi, guide lokal berpengalaman, dan rute yang menghubungkan kebun teh, danau, hutan pinus, sungai, hingga spot sunrise.
+          </p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl bg-white p-5 shadow-lg dark:bg-slate-900">
+              <p class="text-3xl">🧭</p>
+              <h3 class="mt-3 font-black">Rute Terkurasi</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Rute dibuat seimbang dari Situ Cileunca, Cukul, Palayangan, sampai Wayang Windu.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-5 shadow-lg dark:bg-slate-900">
+              <p class="text-3xl">🤝</p>
+              <h3 class="mt-3 font-black">Komunitas Seru</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Cocok untuk berangkat sendiri, pulang punya teman baru.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket" class="bg-gradient-to-b from-sky-50 to-white px-4 py-24 dark:from-slate-900 dark:to-slate-950 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span class="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-orange-700 dark:bg-orange-950 dark:text-orange-300">Paket Trip</span>
+            <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Pilih tantangan favoritmu.</h2>
+            <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">Filter paket sesuai gaya jalanmu, lalu buka detail untuk melihat fasilitas dan rencana trip di Pangalengan.</p>
+          </div>
+          <div class="flex flex-wrap gap-3" id="filterButtons">
+            <button class="filter-btn active rounded-full bg-slate-900 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:-translate-y-1 dark:bg-white dark:text-slate-900" data-filter="all">Semua</button>
+            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="kebun-teh">Kebun Teh</button>
+            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="danau">Situ Cileunca</button>
+            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="rafting">Rafting</button>
+            <button class="filter-btn rounded-full bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-lg transition hover:-translate-y-1 dark:bg-slate-800 dark:text-white" data-filter="camping">Camping</button>
+          </div>
+        </div>
+
+        <div id="tripGrid" class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="kebun-teh">
+            <div class="relative h-56 overflow-hidden">
+              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Perkebunan_teh_Cukul.jpg/800px-Perkebunan_teh_Cukul.jpg" alt="Trip kebun teh Cukul Pangalengan" />
+              <span class="absolute left-4 top-4 rounded-full bg-orange-500 px-4 py-2 text-sm font-black text-white">🌄 Kebun Teh</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-black">Sunrise Cukul Tea Walk</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Berburu sunrise, foto di hamparan kebun teh, dan sarapan hangat khas Pangalengan.</p>
+              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <p>💰 Rp299.000 / orang</p>
+                <p>⏱️ 1 hari</p>
+                <p>🔥 Level: Santai-Medium</p>
+                <p>🎒 Transport lokal, guide, tiket, dokumentasi</p>
+              </div>
+              <button class="detail-btn mt-6 w-full rounded-2xl bg-orange-500 px-5 py-3 font-black text-white transition hover:bg-orange-600" data-trip="kebunTeh">Lihat Detail</button>
+            </div>
+          </article>
+
+          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="danau">
+            <div class="relative h-56 overflow-hidden">
+              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://www.inilah.com/_next/image?q=60&amp;url=https%3A%2F%2Fc.inilah.com%2Freborn%2F2025%2F01%2Fsmall_Pangalengan_Pigjio_11zon_ad8279e1a7.jpg&amp;w=1200" alt="Trip Situ Cileunca Pangalengan" />
+              <span class="absolute left-4 top-4 rounded-full bg-sky-500 px-4 py-2 text-sm font-black text-white">🚣 Situ Cileunca</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-black">Cileunca Lake Escape</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Keliling danau, foto dermaga, jembatan cinta, dan santai menikmati udara sejuk.</p>
+              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <p>💰 Rp349.000 / orang</p>
+                <p>⏱️ 1 hari</p>
+                <p>🔥 Level: Santai</p>
+                <p>🎒 Perahu, tiket, makan, dokumentasi</p>
+              </div>
+              <button class="detail-btn mt-6 w-full rounded-2xl bg-sky-500 px-5 py-3 font-black text-white transition hover:bg-sky-600" data-trip="danau">Lihat Detail</button>
+            </div>
+          </article>
+
+          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="rafting">
+            <div class="relative h-56 overflow-hidden">
+              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://images.trvl-media.com/localexpert/46342158/308ac24a-1bc3-4ff4-976a-20af55d363d7.jpg?impolicy=resizecrop&amp;rh=565&amp;rw=1005" alt="Rafting Sungai Palayangan Pangalengan" />
+              <span class="absolute left-4 top-4 rounded-full bg-emerald-500 px-4 py-2 text-sm font-black text-white">🌊 Rafting</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-black">Palayangan River Rush</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Arus seru Sungai Palayangan dengan safety gear, skipper, dan briefing lengkap.</p>
+              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <p>💰 Rp425.000 / orang</p>
+                <p>⏱️ 1 hari</p>
+                <p>🔥 Level: Menantang</p>
+                <p>🎒 Safety gear, skipper, makan, dokumentasi</p>
+              </div>
+              <button class="detail-btn mt-6 w-full rounded-2xl bg-emerald-500 px-5 py-3 font-black text-white transition hover:bg-emerald-600" data-trip="rafting">Lihat Detail</button>
+            </div>
+          </article>
+
+          <article class="trip-card reveal group overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-sky-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-900" data-category="camping">
+            <div class="relative h-56 overflow-hidden">
+              <img class="h-full w-full object-cover transition duration-500 group-hover:scale-110" src="https://nativeindonesia.com/foto/2021/01/Area-Untuk-Camping.jpg" alt="Camping Wayang Windu Pangalengan" />
+              <span class="absolute left-4 top-4 rounded-full bg-yellow-400 px-4 py-2 text-sm font-black text-slate-900">🏕️ Camping</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-black">Wayang Windu Camp</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Camping di area sejuk Pangalengan dengan api unggun, games, dan sunrise pagi.</p>
+              <div class="mt-5 space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <p>💰 Rp599.000 / orang</p>
+                <p>⏱️ 2 hari 1 malam</p>
+                <p>🔥 Level: Santai-Medium</p>
+                <p>🎒 Tenda, sleeping bag, makan, games</p>
+              </div>
+              <button class="detail-btn mt-6 w-full rounded-2xl bg-yellow-400 px-5 py-3 font-black text-slate-900 transition hover:bg-yellow-300" data-trip="camping">Lihat Detail</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" class="px-4 py-24 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal text-center">
+          <span class="rounded-full bg-sky-100 px-4 py-2 text-sm font-black text-sky-700 dark:bg-sky-950 dark:text-sky-300">Galeri</span>
+          <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Sudut Pangalengan yang bikin ingin berangkat lagi.</h2>
+        </div>
+        <div class="mt-12 grid auto-rows-[260px] gap-5 md:grid-cols-4">
+          <div class="gallery-item reveal relative overflow-hidden rounded-[2rem] md:col-span-2 md:row-span-2">
+            <img class="h-full w-full object-cover transition duration-500 hover:scale-110" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Perkebunan_teh_Cukul.jpg/1200px-Perkebunan_teh_Cukul.jpg" alt="Pemandangan kebun teh Cukul Pangalengan" />
+            <p class="absolute bottom-5 left-5 z-10 text-xl font-black text-white">Kebun Teh Cukul</p>
+          </div>
+          <div class="gallery-item reveal relative overflow-hidden rounded-[2rem]">
+            <img class="h-full w-full object-cover transition duration-500 hover:scale-110" src="https://nativeindonesia.com/foto/2021/01/Wayang-Windu-Panenjoan.jpg" alt="Jembatan kebun teh Wayang Windu Panenjoan Pangalengan" />
+            <p class="absolute bottom-5 left-5 z-10 font-black text-white">Wayang Windu</p>
+          </div>
+          <div class="gallery-item reveal relative overflow-hidden rounded-[2rem]">
+            <img class="h-full w-full object-cover transition duration-500 hover:scale-110" src="https://nativeindonesia.com/foto/2021/01/Area-Untuk-Camping.jpg" alt="Area camping Wayang Windu Pangalengan" />
+            <p class="absolute bottom-5 left-5 z-10 font-black text-white">Wayang Windu Camp</p>
+          </div>
+          <div class="gallery-item reveal relative overflow-hidden rounded-[2rem]">
+            <img class="h-full w-full object-cover transition duration-500 hover:scale-110" src="https://www.inilah.com/_next/image?q=60&amp;url=https%3A%2F%2Fc.inilah.com%2Freborn%2F2025%2F01%2Fsmall_Pangalengan_Pigjio_11zon_ad8279e1a7.jpg&amp;w=1200" alt="Danau Situ Cileunca Pangalengan" />
+            <p class="absolute bottom-5 left-5 z-10 font-black text-white">Situ Cileunca</p>
+          </div>
+          <div class="gallery-item reveal relative overflow-hidden rounded-[2rem]">
+            <img class="h-full w-full object-cover transition duration-500 hover:scale-110" src="https://images.trvl-media.com/localexpert/46342158/308ac24a-1bc3-4ff4-976a-20af55d363d7.jpg?impolicy=resizecrop&amp;rh=565&amp;rw=1005" alt="Rafting Palayangan Pangalengan" />
+            <p class="absolute bottom-5 left-5 z-10 font-black text-white">Rafting Palayangan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimoni" class="bg-gradient-to-br from-orange-50 via-yellow-50 to-emerald-50 px-4 py-24 dark:from-slate-900 dark:via-slate-950 dark:to-emerald-950/30 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal text-center">
+          <span class="rounded-full bg-yellow-200 px-4 py-2 text-sm font-black text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300">Testimoni</span>
+          <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Kata traveler setelah ikut trip.</h2>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <figure class="reveal rounded-[2rem] bg-white p-7 shadow-xl dark:bg-slate-900">
+            <div class="text-xl">⭐⭐⭐⭐⭐</div>
+            <blockquote class="mt-5 leading-7 text-slate-600 dark:text-slate-300">"Sunrise Cukul-nya cakep banget. Guide datang tepat waktu, rute kebun tehnya nyaman, dan spot fotonya banyak."</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <div class="grid h-12 w-12 place-items-center rounded-full bg-orange-200 font-black text-orange-700">AN</div>
+              <div>
+                <p class="font-black">Anindya</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Solo traveler</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="reveal rounded-[2rem] bg-white p-7 shadow-xl dark:bg-slate-900">
+            <div class="text-xl">⭐⭐⭐⭐⭐</div>
+            <blockquote class="mt-5 leading-7 text-slate-600 dark:text-slate-300">"Rafting Palayangan seru tapi tetap aman. Briefing jelas, perlengkapan lengkap, dan makan siangnya enak."</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <div class="grid h-12 w-12 place-items-center rounded-full bg-sky-200 font-black text-sky-700">RA</div>
+              <div>
+                <p class="font-black">Raka</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Traveler komunitas</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="reveal rounded-[2rem] bg-white p-7 shadow-xl dark:bg-slate-900">
+            <div class="text-xl">⭐⭐⭐⭐⭐</div>
+            <blockquote class="mt-5 leading-7 text-slate-600 dark:text-slate-300">"Camping di Wayang Windu jadi refresh terbaik. Tenda sudah siap, api unggun seru, dan paginya adem banget."</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <div class="grid h-12 w-12 place-items-center rounded-full bg-emerald-200 font-black text-emerald-700">MI</div>
+              <div>
+                <p class="font-black">Mira</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Corporate outing</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="px-4 py-24 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <div class="reveal text-center">
+          <span class="rounded-full bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">FAQ</span>
+          <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">FAQ Paratara</h2>
+        </div>
+
+        <div class="mt-12 space-y-4" id="faqList">
+          <h3 class="reveal px-2 text-lg font-black text-emerald-700 dark:text-emerald-300">Tentang Layanan</h3>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Apa itu Paratara?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Paratara adalah agensi kurator perjalanan yang menghubungkan Anda dengan pengalaman terbaik di Tanah Sunda, memastikan setiap perjalanan direncanakan secara personal dan bebas repot.</div>
+          </div>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Bagaimana cara kerjanya?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Kami bekerja melalui sistem kurasi: Anda mengisi formulir eksplorasi, kami menyusun itinerary dan RAB, setelah kesepakatan dan DP, kami mengorkestrasi vendor hingga hari H.</div>
+          </div>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Di mana saja area layanan Paratara?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Saat ini kami berfokus mengkurasi pengalaman terbaik di kawasan Bandung Selatan seperti Pangalengan, Ciwidey, dan sekitarnya.</div>
+          </div>
+
+          <h3 class="reveal px-2 pt-6 text-lg font-black text-orange-700 dark:text-orange-300">Pemesanan & Pembayaran</h3>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Bagaimana sistem pembayarannya?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Reservasi dianggap sah setelah pembayaran DP 50%, dan pelunasan wajib dilakukan paling lambat H-7 keberangkatan.</div>
+          </div>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Apakah ada biaya tambahan?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Harga yang kami tawarkan sudah termasuk kurasi dan pengaturan vendor. Detail biaya dijelaskan secara transparan dalam penawaran atau quotation.</div>
+          </div>
+
+          <h3 class="reveal px-2 pt-6 text-lg font-black text-sky-700 dark:text-sky-300">Teknis Perjalanan & Lapangan</h3>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Apakah saya bisa mengubah rencana perjalanan secara mendadak?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Kami sangat fleksibel. Untuk kebutuhan teknis di lapangan seperti ingin mampir ke lokasi tambahan atau meminta tambahan air minum, Anda bisa langsung berkoordinasi dengan guide kami agar lebih efisien.</div>
+          </div>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Bagaimana jika saya memiliki keluhan atau masalah serius?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Apabila terjadi kendala yang memengaruhi kenyamanan atau kualitas layanan seperti fasilitas tidak sesuai atau delay jadwal, mohon segera hubungi hotline Paratara. Kami akan memediasi masalah tersebut dengan vendor terkait agar Anda tetap merasa nyaman.</div>
+          </div>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Apakah guide Paratara memiliki sertifikasi?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Ya, seluruh guide dan instructor yang kami kurasi telah memiliki sertifikasi resmi serta dilindungi oleh asuransi untuk memastikan keamanan selama beraktivitas.</div>
+          </div>
+
+          <h3 class="reveal px-2 pt-6 text-lg font-black text-yellow-700 dark:text-yellow-300">Keamanan & Fasilitas</h3>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Apa saja yang sudah termasuk dalam paket?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Setiap paket sudah all-in, termasuk asuransi, safety equipment, tour guide, P3K, transport lokal, dan tiket wisata. Detail lengkap setiap paket tercantum pada Travel Brief yang kami kirimkan sebelum keberangkatan.</div>
+          </div>
+          <div class="faq-item reveal rounded-3xl bg-white shadow-lg dark:bg-slate-900">
+            <button class="faq-question flex w-full items-center justify-between gap-4 p-6 text-left font-black" type="button">
+              Bagaimana jika terjadi keadaan darurat atau cuaca buruk?
+              <span class="faq-icon text-2xl">+</span>
+            </button>
+            <div class="faq-answer hidden px-6 pb-6 leading-7 text-slate-600 dark:text-slate-300">Kami memiliki kebijakan Force Majeure untuk menangani pembatalan atau perubahan jadwal akibat bencana alam atau cuaca ekstrem di luar kendali kami.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="px-4 pb-24 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 rounded-[2rem] bg-slate-900 p-6 text-white shadow-2xl shadow-slate-900/20 dark:bg-slate-900 md:p-10 lg:grid-cols-[.9fr_1.1fr]">
+        <div class="reveal flex flex-col justify-between rounded-[1.5rem] bg-gradient-to-br from-orange-500 via-yellow-400 to-emerald-400 p-8 text-slate-900">
+          <div>
+            <span class="rounded-full bg-white/70 px-4 py-2 text-sm font-black">Kontak & Booking</span>
+            <h2 class="mt-5 text-4xl font-black tracking-tight sm:text-5xl">Siap pilih rute berikutnya?</h2>
+            <p class="mt-5 text-lg font-semibold leading-8">Isi form singkat ini. Tim kami akan menghubungi kamu untuk cek jadwal, kuota, meeting point, dan kebutuhan trip Pangalengan.</p>
+          </div>
+          <div class="mt-10 space-y-3 font-bold">
+            <p>📍 Pangalengan, Kabupaten Bandung</p>
+            <p>📞 <a class="transition hover:text-white" href="tel:+6281522886324">0819 3173 5980</a></p>
+            <p>✉️ <a class="transition hover:text-white" href="mailto:paratara.official@gmail.com">paratara.official@gmail.com</a></p>
+            <p>📸 <a class="transition hover:text-white" href="https://www.instagram.com/paratara.official" target="_blank" rel="noopener">@paratara.official</a></p>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="reveal rounded-[1.5rem] bg-white p-6 text-slate-900 dark:bg-slate-950 dark:text-white md:p-8" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-black">Nama</span>
+              <input id="name" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950" type="text" placeholder="Nama lengkap" />
+              <small class="error mt-1 hidden text-sm font-semibold text-red-500">Nama wajib diisi.</small>
+            </label>
+            <label class="block">
+              <span class="text-sm font-black">WhatsApp</span>
+              <input id="phone" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950" type="tel" placeholder="08xxxxxxxxxx" />
+              <small class="error mt-1 hidden text-sm font-semibold text-red-500">Nomor WhatsApp minimal 10 digit.</small>
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="text-sm font-black">Paket Trip</span>
+              <select id="package" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950">
+                <option value="">Pilih paket</option>
+                <option>Sunrise Cukul Tea Walk</option>
+                <option>Cileunca Lake Escape</option>
+                <option>Palayangan River Rush</option>
+                <option>Wayang Windu Camp</option>
+              </select>
+              <small class="error mt-1 hidden text-sm font-semibold text-red-500">Pilih salah satu paket.</small>
+            </label>
+            <label class="block">
+              <span class="text-sm font-black">Tanggal Rencana</span>
+              <input id="date" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950" type="date" />
+              <small class="error mt-1 hidden text-sm font-semibold text-red-500">Tanggal wajib dipilih.</small>
+            </label>
+            <label class="block">
+              <span class="text-sm font-black">Jumlah Peserta</span>
+              <input id="people" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950" type="number" min="1" placeholder="Contoh: 4" />
+              <small class="error mt-1 hidden text-sm font-semibold text-red-500">Minimal 1 peserta.</small>
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="text-sm font-black">Catatan</span>
+              <textarea id="message" class="mt-2 min-h-32 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-orange-950" placeholder="Tulis pertanyaan atau kebutuhan khusus"></textarea>
+            </label>
+          </div>
+          <button class="mt-6 w-full rounded-2xl bg-gradient-to-r from-orange-500 to-emerald-500 px-6 py-4 font-black text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl" type="submit">Kirim Booking</button>
+          <p id="formSuccess" class="mt-4 hidden rounded-2xl bg-emerald-100 px-4 py-3 text-sm font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Data valid. Kamu akan diarahkan ke WhatsApp Paratara.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 px-4 py-8 text-center text-sm font-semibold text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    <p>© 2026 Pangalengan Trip Adventure. Jelajah Pangalengan lebih dekat, pulang bawa cerita.</p>
+  </footer>
+
+  <a href="https://wa.me/6281522886324?text=Halo%20Paratara%2C%20saya%20ingin%20konsultasi%20trip" target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-3xl text-white shadow-2xl shadow-emerald-900/30 transition hover:-translate-y-1 hover:bg-emerald-600" aria-label="Chat WhatsApp Paratara">
+    💬
+  </a>
+
+  <div id="tripModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] bg-white p-6 shadow-2xl dark:bg-slate-900 md:p-8">
+      <button id="closeModal" class="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-slate-100 text-xl font-black transition hover:bg-red-100 hover:text-red-600 dark:bg-slate-800" type="button" aria-label="Tutup modal">×</button>
+      <div id="modalBadge" class="inline-flex rounded-full px-4 py-2 text-sm font-black"></div>
+      <h3 id="modalTitle" class="mt-5 pr-10 text-3xl font-black"></h3>
+      <p id="modalDesc" class="mt-4 leading-8 text-slate-600 dark:text-slate-300"></p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-3xl bg-slate-50 p-4 dark:bg-slate-800">
+          <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Harga</p>
+          <p id="modalPrice" class="mt-1 font-black"></p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 p-4 dark:bg-slate-800">
+          <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Durasi</p>
+          <p id="modalDuration" class="mt-1 font-black"></p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 p-4 dark:bg-slate-800">
+          <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Level</p>
+          <p id="modalLevel" class="mt-1 font-black"></p>
+        </div>
+      </div>
+      <h4 class="mt-7 font-black">Fasilitas</h4>
+      <ul id="modalFacilities" class="mt-3 grid gap-2 text-slate-600 dark:text-slate-300 sm:grid-cols-2"></ul>
+      <h4 class="mt-7 font-black">Rencana Singkat</h4>
+      <ol id="modalPlan" class="mt-3 space-y-2 text-slate-600 dark:text-slate-300"></ol>
+      <a href="#kontak" id="modalCta" class="mt-8 inline-flex w-full items-center justify-center rounded-2xl bg-orange-500 px-6 py-4 font-black text-white transition hover:bg-orange-600">Booking Paket Ini</a>
+    </div>
+  </div>
+
+  <script>
+    const tripData = {
+      kebunTeh: {
+        badge: '🌄 Kebun Teh',
+        badgeClass: 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300',
+        title: 'Sunrise Cukul Tea Walk',
+        desc: 'Open trip satu hari untuk menikmati sunrise Cukul, hamparan kebun teh Pangalengan, udara dingin pagi, dan sarapan hangat sebelum lanjut hunting foto.',
+        price: 'Rp299.000',
+        duration: '1 hari',
+        level: 'Santai-Medium',
+        facilities: ['Transport lokal dari meeting point', 'Guide lokal Pangalengan', 'Tiket spot wisata', 'Snack pagi', 'Dokumentasi', 'P3K perjalanan'],
+        plan: ['Meeting point dini hari di area Pangalengan', 'Berburu sunrise di Cukul', 'Tea walk dan foto di kebun teh', 'Sarapan, belanja oleh-oleh, lalu kembali']
+      },
+      danau: {
+        badge: '🚣 Situ Cileunca',
+        badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
+        title: 'Cileunca Lake Escape',
+        desc: 'Trip santai di Situ Cileunca untuk menikmati suasana danau, naik perahu, mampir ke spot foto, dan piknik ringan bersama rombongan.',
+        price: 'Rp349.000',
+        duration: '1 hari',
+        level: 'Santai',
+        facilities: ['Perahu danau', 'Tiket destinasi', 'Makan siang', 'Guide trip', 'Dokumentasi', 'Air mineral'],
+        plan: ['Briefing di meeting point', 'Keliling Situ Cileunca dengan perahu', 'Foto di dermaga dan jembatan cinta', 'Makan siang, santai, lalu kembali']
+      },
+      rafting: {
+        badge: '🌊 Rafting Palayangan',
+        badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
+        title: 'Palayangan River Rush',
+        desc: 'Paket rafting Sungai Palayangan untuk traveler yang ingin tantangan air, teamwork, dan pengalaman seru dengan standar keselamatan yang jelas.',
+        price: 'Rp425.000',
+        duration: '1 hari',
+        level: 'Menantang',
+        facilities: ['Perahu rafting', 'Pelampung dan helm', 'Skipper', 'Briefing keselamatan', 'Makan siang', 'Dokumentasi'],
+        plan: ['Registrasi dan ganti perlengkapan', 'Safety briefing bersama skipper', 'Rafting Sungai Palayangan', 'Bersih-bersih, makan, dan evaluasi singkat']
+      },
+      camping: {
+        badge: '🏕️ Camping',
+        badgeClass: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300',
+        title: 'Wayang Windu Camp',
+        desc: 'Camping weekend di kawasan sejuk Pangalengan dengan tenda siap pakai, api unggun, games malam, dan sesi sunrise pagi.',
+        price: 'Rp599.000',
+        duration: '2 hari 1 malam',
+        level: 'Santai-Medium',
+        facilities: ['Tenda sharing', 'Sleeping bag', 'Makan 3x', 'Api unggun', 'Games kelompok', 'Guide camp'],
+        plan: ['Check-in area camp Pangalengan', 'Setup tenda dan fun games', 'Api unggun dan makan malam', 'Sunrise pagi, sarapan, lalu pulang']
+      }
+    };
+
+    const html = document.documentElement;
+    const navbar = document.getElementById('navbar');
+    const darkToggle = document.getElementById('darkToggle');
+    const darkIcon = document.getElementById('darkIcon');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const modal = document.getElementById('tripModal');
+
+    function setDarkMode(enabled) {
+      html.classList.toggle('dark', enabled);
+      localStorage.setItem('opentrip-theme', enabled ? 'dark' : 'light');
+      darkIcon.textContent = enabled ? '☀️' : '🌙';
+    }
+
+    setDarkMode(localStorage.getItem('opentrip-theme') === 'dark');
+
+    darkToggle.addEventListener('click', () => {
+      setDarkMode(!html.classList.contains('dark'));
+    });
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('glass', 'shadow-lg');
+      } else {
+        navbar.classList.remove('glass', 'shadow-lg');
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', event => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target;
+        const target = Number(element.dataset.counter);
+        const isRating = target === 49;
+        let start = 0;
+        const duration = 1300;
+        const startedAt = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - startedAt) / duration, 1);
+          const value = Math.floor(progress * target);
+          element.textContent = isRating ? (value / 10).toFixed(1) : value.toLocaleString('id-ID');
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(element);
+      });
+    }, { threshold: 0.6 });
+
+    document.querySelectorAll('[data-counter]').forEach(counter => counterObserver.observe(counter));
+
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(item => {
+          item.classList.remove('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
+          item.classList.add('bg-white', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-white');
+        });
+        button.classList.add('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
+        button.classList.remove('bg-white', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-white');
+
+        document.querySelectorAll('.trip-card').forEach(card => {
+          const shouldShow = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !shouldShow);
+        });
+      });
+    });
+
+    function openTripModal(key) {
+      const trip = tripData[key];
+      if (!trip) return;
+      const badge = document.getElementById('modalBadge');
+
+      badge.className = 'inline-flex rounded-full px-4 py-2 text-sm font-black ' + trip.badgeClass;
+      badge.textContent = trip.badge;
+      document.getElementById('modalTitle').textContent = trip.title;
+      document.getElementById('modalDesc').textContent = trip.desc;
+      document.getElementById('modalPrice').textContent = trip.price;
+      document.getElementById('modalDuration').textContent = trip.duration;
+      document.getElementById('modalLevel').textContent = trip.level;
+
+      document.getElementById('modalFacilities').innerHTML = trip.facilities.map(item => `<li class="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800">✅ ${item}</li>`).join('');
+      document.getElementById('modalPlan').innerHTML = trip.plan.map((item, index) => `<li class="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800"><strong>${index + 1}.</strong> ${item}</li>`).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTripModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.detail-btn').forEach(button => {
+      button.addEventListener('click', () => openTripModal(button.dataset.trip));
+    });
+
+    document.getElementById('closeModal').addEventListener('click', closeTripModal);
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeTripModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeTripModal();
+    });
+    document.getElementById('modalCta').addEventListener('click', closeTripModal);
+
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const icon = item.querySelector('.faq-icon');
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(panel => panel.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(symbol => symbol.textContent = '+');
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    const fields = {
+      name: document.getElementById('name'),
+      phone: document.getElementById('phone'),
+      package: document.getElementById('package'),
+      date: document.getElementById('date'),
+      people: document.getElementById('people'),
+      message: document.getElementById('message')
+    };
+    const parataraWhatsApp = '6281522886324';
+
+    function setFieldError(field, hasError) {
+      const error = field.parentElement.querySelector('.error');
+      field.classList.toggle('border-red-500', hasError);
+      field.classList.toggle('focus:border-red-500', hasError);
+      if (error) error.classList.toggle('hidden', !hasError);
+    }
+
+    function validateForm() {
+      const rules = {
+        name: fields.name.value.trim().length > 1,
+        phone: fields.phone.value.replace(/\D/g, '').length >= 10,
+        package: fields.package.value.trim() !== '',
+        date: fields.date.value.trim() !== '',
+        people: Number(fields.people.value) >= 1
+      };
+
+      Object.entries(rules).forEach(([key, valid]) => setFieldError(fields[key], !valid));
+      return Object.values(rules).every(Boolean);
+    }
+
+    Object.values(fields).forEach(field => {
+      field.addEventListener('input', () => {
+        document.getElementById('formSuccess').classList.add('hidden');
+        validateForm();
+      });
+    });
+
+    bookingForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const success = document.getElementById('formSuccess');
+      if (!validateForm()) {
+        success.classList.add('hidden');
+        return;
+      }
+      success.classList.remove('hidden');
+
+      const bookingMessage = [
+        'Halo Paratara, saya ingin booking trip.',
+        '',
+        `Nama: ${fields.name.value.trim()}`,
+        `WhatsApp: ${fields.phone.value.trim()}`,
+        `Paket Trip: ${fields.package.value.trim()}`,
+        `Tanggal Rencana: ${fields.date.value.trim()}`,
+        `Jumlah Peserta: ${fields.people.value.trim()}`,
+        `Catatan: ${fields.message.value.trim() || '-'}`
+      ].join('\n');
+
+      window.location.href = `https://wa.me/${parataraWhatsApp}?text=${encodeURIComponent(bookingMessage)}`;
+    });
+  </script>
+</body>
+</html>
